@@ -102,6 +102,8 @@
   .dots a { display: block; padding: 4px 6px; color: var(--grey); font-weight: 500; text-decoration: none;
             line-height: 1; }
   .dots a:hover { color: var(--ink); }
+  /* A click leaves no box; the keyboard still shows where it is. */
+  .dots a:focus:not(:focus-visible) { outline: none; }
   .dots { transition: opacity .3s ease, visibility .3s; }
   .dots a[aria-current="true"] { color: var(--ink); font-weight: 800; }
   /* A divider before the part for service developers. */
@@ -114,7 +116,8 @@
     :root { --pad: 64px; }
     /* The parts after the first start at the logo's height, so each title
        is level with the numbers. */
-    .page:not(.hero) { place-items: start center; padding-top: var(--top, 64px); }
+    /* --lift raises the titles so they share the numbers' baseline. */
+    .page:not(.hero) { place-items: start center; padding-top: calc(var(--top, 64px) - var(--lift, 0px)); }
     .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
   }
   /* One part at a time, on every screen, turned like a page on an e-ink
@@ -205,7 +208,7 @@
 <section class="page" id="nodes" aria-labelledby="nodes-h">
   <div class="in">
     <h2 id="nodes-h">From node to nodes.</h2>
-    <p class="say">Every service spreads its workers over the nodes, so losing a node loses no service.</p>
+    <p class="say">Every service spreads its workers over the nodes.</p>
     <figure class="fig"><div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. Each service runs as many workers, each its own process that embeds the NoXerve runtime library; a stack is several workers of one service on one node. Workers talk peer to peer: a local link on the same node, QUIC with mutual TLS between nodes."></div>
       <figcaption>Three nodes running services X and Y. Each card is one worker: its own process, with the runtime library inside. A stack is several workers of one service on one node. Workers on the same node share memory; workers on different nodes talk over QUIC with mutual TLS.</figcaption>
     </figure>
@@ -353,12 +356,29 @@ cargo noxerve pack . -o dist</code></pre></div>
   // The logo's distance from the top of the first part is where the
   // numbers, and the titles of the other parts, belong.
   const logo = document.querySelector('.logo'), hero = document.querySelector('.hero');
+  // Where a line of text sits: the top of an empty box on its baseline.
+  function baseline(el) {
+    const mark = document.createElement('span');
+    mark.style.cssText = 'display: inline-block; width: 0; height: 0; vertical-align: baseline';
+    el.appendChild(mark);
+    const y = mark.getBoundingClientRect().top;
+    mark.remove();
+    return y;
+  }
+  const title = parts[1].querySelector('h2');
   function place() {
+    const root = document.documentElement.style;
     const top = logo.getBoundingClientRect().top - hero.getBoundingClientRect().top;
-    document.documentElement.style.setProperty('--top', top + 'px');
+    root.setProperty('--top', top + 'px');
+    // On wide screens the titles share the numbers' baseline.
+    if (getComputedStyle(nav).display === 'none' || innerWidth <= 760) { root.setProperty('--lift', '0px'); return; }
+    const lift = parseFloat(root.getPropertyValue('--lift')) || 0;
+    const page = parts[1], titleLine = baseline(title) - page.getBoundingClientRect().top + page.scrollTop;
+    root.setProperty('--lift', (lift + titleLine - baseline(dots[0])) + 'px');
   }
   addEventListener('resize', place);
   if (logo.complete) place(); else logo.addEventListener('load', place);
+  document.fonts.ready.then(place);
   place();
   settle();
 </script>
