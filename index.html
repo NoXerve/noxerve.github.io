@@ -51,8 +51,15 @@
 
   /* Steps: a name in a box like the buttons, and what it is. */
   .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
-  .steps li { display: grid; grid-template-columns: 220px 1fr; column-gap: 32px; align-items: center;
+  .steps li { display: grid; grid-template-columns: 220px 1fr; column-gap: 56px; align-items: center;
               font-size: var(--small); line-height: 1.5; }
+  /* One arrow from the bottom row up to the top, between the names and
+     what they are, drawn with the boxes' stroke: the parts make the whole. */
+  .steps { position: relative; }
+  .steps::before { content: ""; position: absolute; left: calc(220px + 28px - 1.5px); top: 2px; bottom: 0;
+                   width: 3px; background: var(--ink); }
+  .steps::after { content: ""; position: absolute; left: calc(220px + 28px - 7px); top: 2px; width: 11px; height: 11px;
+                  border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: var(--grey); }
@@ -120,6 +127,7 @@
     .say { margin-bottom: 28px; }
     .steps { gap: 24px; }
     .steps li { grid-template-columns: 1fr; row-gap: 10px; }
+    .steps::before, .steps::after { display: none; }
     .steps b { padding: 15px 0; border-width: 2.5px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
     pre { padding: 14px 16px; }
