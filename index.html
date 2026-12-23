@@ -170,8 +170,14 @@
     .top a { width: auto; padding: 15px 0; border-width: 2.5px; }
     .say { margin-bottom: 28px; }
     .steps { gap: 24px; }
-    .steps li { grid-template-columns: 1fr; row-gap: 10px; }
-    .steps::before, .steps::after { display: none; }
+    /* The arrow stays, at the right of the names; what a name stands for
+       shows under it when the name is tapped. */
+    .steps li { grid-template-columns: 1fr; row-gap: 10px; padding-right: 40px; }
+    .steps::before { left: auto; right: calc(16px - 1.25px); width: 2.5px; }
+    .steps::after { left: auto; right: calc(16px - 6.75px); border-width: 2.5px; }
+    .steps li > span { display: none; }
+    .steps li.open > span { display: block; }
+    .steps b { cursor: pointer; }
     .steps b, .fig figcaption .two b { padding: 15px 0; border-width: 2.5px; }
     .fig figcaption .two b { padding-left: 20px; padding-right: 20px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
@@ -212,7 +218,7 @@
     <h2 id="how-h">From bottom to top.</h2>
     <p class="say">A self-organizing chimera of services.</p>
     <ol class="steps">
-      <li><b>Chimera</b><span><em>Your own system.</em> Assemble it from the services you choose: many side by side on the same nodes, and none of them in charge.</span></li>
+      <li class="open"><b>Chimera</b><span><em>Your own system.</em> Assemble it from the services you choose: many side by side on the same nodes, and none of them in charge.</span></li>
       <li class="cut"><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
       <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
@@ -308,6 +314,40 @@ cargo noxerve pack . -o dist</code></pre></div>
   let finish = null;
 
   const nav = document.querySelector('.dots');
+
+  // On phones each name in the bottom-to-top part opens what it stands for,
+  // one at a time: tapping a name opens it and closes the one that was open.
+  const phone = matchMedia('(max-width: 760px)');
+  const names = [...document.querySelectorAll('.steps b')];
+  function tappable() {
+    names.forEach((b) => {
+      if (phone.matches) {
+        b.setAttribute('role', 'button');
+        b.tabIndex = 0;
+        b.setAttribute('aria-expanded', String(b.parentElement.classList.contains('open')));
+      } else {
+        b.removeAttribute('role');
+        b.removeAttribute('tabindex');
+        b.removeAttribute('aria-expanded');
+      }
+    });
+  }
+  function toggle(b) {
+    if (!phone.matches) return;
+    names.forEach((n) => {
+      const open = n === b;
+      n.parentElement.classList.toggle('open', open);
+      n.setAttribute('aria-expanded', String(open));
+    });
+  }
+  names.forEach((b) => {
+    b.addEventListener('click', () => toggle(b));
+    b.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(b); }
+    });
+  });
+  phone.addEventListener('change', tappable);
+  tappable();
   function number(i) {
     dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
     nav.classList.toggle('home', i === 0);
