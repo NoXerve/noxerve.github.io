@@ -60,10 +60,10 @@
                    width: 3px; background: var(--ink); }
   .steps::after { content: ""; position: absolute; left: calc(220px + 28px - 7px); top: 2px; width: 11px; height: 11px;
                   border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
-  /* The rows NoXerve itself provides, in the logo's amber. */
   /* What each name stands for, in ink; the rest stays grey. */
-  .steps em { font-style: normal; color: var(--ink); }
-  .steps .ours b { border-color: var(--amber); }
+  .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
+  /* What NoXerve itself provides, underlined in the logo's amber. */
+  .steps .ours em { text-decoration: underline 3px var(--amber); text-underline-offset: 6px; text-decoration-skip-ink: none; }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: var(--grey); }
