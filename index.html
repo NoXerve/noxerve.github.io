@@ -87,17 +87,28 @@
        is level with the numbers. */
     .page:not(.hero) { place-items: start center; padding-top: var(--top, 64px); }
     .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
-    /* One part at a time, changed in place the way an e-ink page refreshes:
-       a negative of the new part, a blank screen, then the part itself. */
+    /* One part at a time, turned like a page on an e-ink reader: nothing
+       moves; a soft edge sweeps across and the new part appears behind it,
+       from the right going forward and from the left going back. */
     html, body { height: 100%; overflow: hidden; }
     .page { position: fixed; inset: 0; overflow-y: auto; background: #fff; visibility: hidden; }
     .page.on { visibility: visible; }
-    body.ink { animation: ink .36s step-end; }
-    @keyframes ink { 0% { filter: invert(1); } 40% { filter: invert(1) brightness(0); } 65% { filter: none; } }
+    .page.next, .page.back { visibility: visible; z-index: 2;
+      -webkit-mask-size: 250% 100%; mask-size: 250% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+    .page.next { -webkit-mask-image: linear-gradient(90deg, transparent 36%, #000 56%);
+                 mask-image: linear-gradient(90deg, transparent 36%, #000 56%);
+                 animation: wave-next .6s cubic-bezier(.4, 0, .2, 1) both; }
+    .page.back { -webkit-mask-image: linear-gradient(270deg, transparent 36%, #000 56%);
+                 mask-image: linear-gradient(270deg, transparent 36%, #000 56%);
+                 animation: wave-back .6s cubic-bezier(.4, 0, .2, 1) both; }
+    @keyframes wave-next { from { -webkit-mask-position: 0% 0; mask-position: 0% 0; }
+                           to { -webkit-mask-position: 100% 0; mask-position: 100% 0; } }
+    @keyframes wave-back { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+                           to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    body.ink { animation: none; }
+    .page.next, .page.back { animation: none; }
   }
 
   /* Narrow screens: no numbers, the parts simply follow one another; the
@@ -201,22 +212,21 @@ cargo noxerve pack . -o dist</code></pre></div>
 
   function number(i) { dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i))); }
 
-  // Wide screens: one part at a time. A change ends when its refresh ends,
+  // Wide screens: one part at a time. A change ends when its sweep ends,
   // and until then no other change starts.
   function open(i) {
     i = Math.min(parts.length - 1, Math.max(0, i));
     if (i === at || changing) return;
-    const from = parts[at], to = parts[i];
+    const from = parts[at], to = parts[i], side = i > at ? 'next' : 'back';
     at = i;
     number(i);
     history.replaceState(null, '', '#' + to.id);
     to.scrollTop = 0;
-    from.classList.remove('on'); to.classList.add('on');
-    if (still.matches) return;
+    if (still.matches) { from.classList.remove('on'); to.classList.add('on'); return; }
     changing = true;
-    document.body.classList.add('ink');
-    document.body.addEventListener('animationend', () => {
-      document.body.classList.remove('ink');
+    to.classList.add(side);
+    to.addEventListener('animationend', () => {
+      from.classList.remove('on'); to.classList.remove(side); to.classList.add('on');
       changing = false;
     }, { once: true });
   }
