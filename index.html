@@ -61,6 +61,8 @@
   .steps::after { content: ""; position: absolute; left: calc(220px + 28px - 7px); top: 2px; width: 11px; height: 11px;
                   border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
   /* The rows NoXerve itself provides, in the logo's amber. */
+  /* What each name stands for, in ink; the rest stays grey. */
+  .steps em { font-style: normal; color: var(--ink); }
   .steps .ours b { border-color: var(--amber); }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
@@ -160,12 +162,12 @@
     <h2 id="how-h">How it works.</h2>
     <p class="say">A self-organizing chimera of services, placed peer to peer, with no control plane.</p>
     <ol class="steps">
-      <li><b>Chimera</b><span>The whole system: many services side by side on the same nodes, and none of them in charge.</span></li>
-      <li><b>Organs</b><span>The services. Each is written once and shipped as one package.</span></li>
-      <li class="ours"><b>Endocrine</b><span>News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
-      <li class="ours"><b>Nerves</b><span>The Rust runtime library in every cell. Cells signal each other directly, peer to peer.</span></li>
-      <li><b>Cells</b><span>The workers. Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
-      <li><b>DNA</b><span>WebAssembly. A service is written in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
+      <li><b>Chimera</b><span><em>The whole system.</em> Many services side by side on the same nodes, and none of them in charge.</span></li>
+      <li><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
+      <li class="ours"><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
+      <li class="ours"><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
+      <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
+      <li><b>DNA</b><span><em>WebAssembly.</em> A service is written in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
     </ol>
   </div>
 </section>
