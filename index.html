@@ -62,6 +62,12 @@
                   border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
   /* What each name stands for, in ink; the rest stays grey. */
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
+  /* The SDK: the line between the code a person writes (below) and what
+     NoXerve runs from it (above). */
+  .steps .sdk { position: relative; margin-top: 32px; }
+  .steps .sdk::before { content: ""; position: absolute; left: 0; right: 0; top: -25px; height: 3px; background: var(--amber); }
+  .steps .sdk::after { content: "SDK"; position: absolute; right: 0; top: -36px; padding-left: 12px; background: #fff;
+                       font-weight: 800; font-size: var(--small); line-height: 25px; color: var(--ink); }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: var(--grey); }
@@ -165,7 +171,7 @@
       <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
       <li><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
-      <li><b>DNA</b><span><em>WebAssembly.</em> A service is written in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
+      <li class="sdk"><b>DNA</b><span><em>WebAssembly.</em> A service is written in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
     </ol>
   </div>
 </section>
