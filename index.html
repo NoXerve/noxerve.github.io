@@ -48,12 +48,12 @@
   /* The other parts: a statement, one grey sentence, and what follows. */
   .say { font-size: var(--small); line-height: 1.5; color: var(--grey); margin: 0 0 40px; max-width: 40em; }
 
-  /* Steps: a grey number, a name, and what happens. */
-  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-  .steps li { counter-increment: step; display: grid; grid-template-columns: 40px 180px 1fr; column-gap: 24px;
-              padding: 16px 0; border-top: 1px solid var(--rule); font-size: var(--small); line-height: 1.5; }
-  .steps li::before { content: counter(step); color: var(--grey); }
-  .steps b { font-weight: 800; }
+  /* Steps: a name in a box like the buttons, and what it is. */
+  .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .steps li { display: grid; grid-template-columns: 220px 1fr; column-gap: 32px; align-items: center;
+              font-size: var(--small); line-height: 1.5; }
+  .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
+             font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: #546e7a; }
   code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: inherit; }
 
@@ -103,8 +103,9 @@
     .top { gap: 12px; align-self: stretch; }
     .top a { width: auto; padding: 15px 0; border-width: 2.5px; }
     .say { margin-bottom: 28px; }
-    .steps li { grid-template-columns: 28px 1fr; }
-    .steps span { grid-column: 2; }
+    .steps { gap: 24px; }
+    .steps li { grid-template-columns: 1fr; row-gap: 10px; }
+    .steps b { padding: 15px 0; border-width: 2.5px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
     pre { padding: 14px 16px; }
   }
