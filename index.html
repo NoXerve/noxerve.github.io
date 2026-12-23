@@ -102,6 +102,9 @@
             line-height: 1; }
   .dots a:hover { color: var(--ink); }
   .dots a[aria-current="true"] { color: var(--ink); font-weight: 800; }
+  /* A divider before the part for service developers. */
+  .dots a.dev { position: relative; margin-left: 10px; }
+  .dots a.dev::before { content: ""; position: absolute; left: -9px; top: 1px; bottom: 1px; width: 2px; background: var(--rule); }
 
   @media (min-width: 761px) {
     :root { --pad: 64px; }
@@ -255,7 +258,7 @@ cargo noxerve pack . -o dist</code></pre></div>
   <a href="#nodes" aria-label="From node to nodes">3</a>
   <a href="#properties" aria-label="Features">4</a>
   <a href="#setup" aria-label="Get started">5</a>
-  <a href="#install" aria-label="Design your own services">6</a>
+  <a class="dev" href="#install" aria-label="Design your own services">6</a>
 </nav>
 <script>
   const dots = [...document.querySelectorAll('.dots a')];
