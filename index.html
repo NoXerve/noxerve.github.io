@@ -102,6 +102,9 @@
   .dots a { display: block; padding: 4px 6px; color: var(--grey); font-weight: 500; text-decoration: none;
             line-height: 1; }
   .dots a:hover { color: var(--ink); }
+  /* The first part, the home page, shows no numbers. */
+  .dots { transition: opacity .3s ease, visibility .3s; }
+  .dots.home { opacity: 0; visibility: hidden; }
   .dots a[aria-current="true"] { color: var(--ink); font-weight: 800; }
   /* A divider before the part for service developers. */
   /* It sits on the digits' baseline and is centred on their height (cap), so
@@ -278,7 +281,11 @@ cargo noxerve pack . -o dist</code></pre></div>
   let at = Math.max(0, parts.findIndex((p) => '#' + p.id === location.hash));
   let finish = null;
 
-  function number(i) { dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i))); }
+  const nav = document.querySelector('.dots');
+  function number(i) {
+    dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i)));
+    nav.classList.toggle('home', i === 0);
+  }
 
   // One part at a time. A change ends when its sweep ends,
   // and until then no other change starts.
