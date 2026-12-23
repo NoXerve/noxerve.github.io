@@ -65,8 +65,8 @@
   /* The SDK: the line between the code a person writes (above) and what
      NoXerve runs from it (below). */
   .steps .sdk { position: relative; margin-top: 32px; }
-  .steps .sdk::before { content: ""; position: absolute; left: 0; right: 0; top: -25px; height: 3px; background: var(--amber); }
-  .steps .sdk::after { content: "SDK"; position: absolute; left: 110px; transform: translateX(-50%); top: -36px; padding: 0 12px; background: #fff;
+  .steps .sdk::before { content: ""; position: absolute; left: 248px; right: 0; top: -25.5px; height: 3px; background: var(--amber); }
+  .steps .sdk::after { content: "SDK"; position: absolute; left: 110px; transform: translateX(-50%); top: -36.5px;
                        font-weight: 800; font-size: var(--small); line-height: 25px; color: var(--ink); }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
@@ -136,7 +136,8 @@
     .steps { gap: 24px; }
     .steps li { grid-template-columns: 1fr; row-gap: 10px; }
     .steps::before, .steps::after { display: none; }
-    .steps .sdk::after { left: 50%; }
+    .steps .sdk::before { left: 0; }
+    .steps .sdk::after { left: 50%; padding: 0 12px; background: #fff; }
     .steps b { padding: 15px 0; border-width: 2.5px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
     pre { padding: 14px 16px; }
