@@ -16,7 +16,7 @@
      On wide screens each part is one screen tall, and numbers at the top right
      of the text block show which part is in view; on narrow screens the parts
      follow one another and the page simply scrolls. */
-  :root { --ink: #263238; --grey: #9aa0a3; --rule: #e4e6e7; --pad: 32px; --side: 268px;
+  :root { --ink: #263238; --amber: #FBC02D; --grey: #9aa0a3; --rule: #e4e6e7; --pad: 32px; --side: 268px;
           --w: min(960px, 100vw - 2 * var(--pad));
           --h: min(44px, (var(--w) - var(--side)) / 12);
           --mid: max(16px, var(--h) * 0.5); --small: calc(var(--h) * 0.4545); }
@@ -66,7 +66,7 @@
   .install { display: grid; gap: 22px; }
   .install p { margin: 0 0 8px; font-size: var(--small); font-weight: 800; }
   .install p span { font-weight: 500; color: var(--grey); }
-  pre { margin: 0; padding: 16px 20px; background: #f6f7f7; border-left: 3px solid var(--ink);
+  pre { margin: 0; padding: 16px 20px; background: #f6f7f7; border-left: 3px solid var(--amber);
         overflow-x: auto; font-size: var(--small); line-height: 1.6; color: var(--ink); }
   pre code { font-size: inherit; }
 
