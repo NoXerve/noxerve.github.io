@@ -80,6 +80,11 @@
   .props dt { font-weight: 800; font-size: var(--mid); margin-bottom: 8px; }
   .props dd { margin: 0; font-size: var(--small); line-height: 1.5; color: var(--grey); }
 
+  /* From node to nodes: the README's picture, as wide as the text block. */
+  .map img { display: block; width: 100%; height: auto; }
+  .fig { margin: 0; }
+  .fig figcaption { margin-top: 20px; max-width: 46em; font-size: var(--small); line-height: 1.5; color: var(--grey); }
+
   /* Install: numbered commands. */
   .install { display: grid; gap: 22px; }
   .install p { margin: 0 0 8px; font-size: var(--small); font-weight: 800; }
@@ -140,6 +145,9 @@
     .steps::before, .steps::after { display: none; }
     .steps b { padding: 15px 0; border-width: 2.5px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
+    /* Too small to read at phone width: keep it legible and let it scroll sideways. */
+    .map { overflow-x: auto; margin-right: calc(-1 * var(--pad)); }
+    .map img { width: 760px; max-width: none; }
     pre { padding: 14px 16px; }
   }
   @media (max-width: 560px) { :root { --pad: 24px; } .page { padding-top: 48px; padding-bottom: 48px; } }
@@ -175,6 +183,16 @@
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
       <li class="sdk"><b>DNA</b><span><em>WebAssembly.</em> <em class="mark">The part you design.</em> Write a service in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="page" id="nodes" aria-labelledby="nodes-h">
+  <div class="in">
+    <h2 id="nodes-h">From node to nodes.</h2>
+    <p class="say">Every service spreads its workers over the nodes, so losing a node loses no service.</p>
+    <figure class="fig"><div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. Each service runs as many workers, each its own process that embeds the NoXerve runtime library; a stack is several workers of one service on one node. Workers talk peer to peer: a local link on the same node, QUIC with mutual TLS between nodes."></div>
+      <figcaption>Three nodes running services X and Y. Each card is one worker: its own process, with the runtime library inside. A stack is several workers of one service on one node. Workers on the same node share memory; workers on different nodes talk over QUIC with mutual TLS.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -215,8 +233,9 @@ cargo noxerve pack . -o dist</code></pre></div>
 <nav class="dots" aria-label="Parts of the page">
   <a href="#noxerve" aria-label="NoXerve">1</a>
   <a href="#how" aria-label="From top to bottom">2</a>
-  <a href="#properties" aria-label="Features">3</a>
-  <a href="#install" aria-label="Get started">4</a>
+  <a href="#nodes" aria-label="From node to nodes">3</a>
+  <a href="#properties" aria-label="Features">4</a>
+  <a href="#install" aria-label="Get started">5</a>
 </nav>
 <script>
   const dots = [...document.querySelectorAll('.dots a')];
