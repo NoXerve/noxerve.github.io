@@ -72,7 +72,7 @@
 
   /* Part numbers, at the right of the text block, level with the top of the
      logo: --top is the logo's distance from the top of its screen. */
-  .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 1;
+  .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 3;
           display: flex; justify-content: flex-end; width: 220px; padding-right: 6px; box-sizing: border-box; gap: 6px; font-size: var(--small); font-variant-numeric: tabular-nums; }
   /* Unselected numbers in the grey of the lines under the statement; the
      selected one in the statement's ink and weight. */
@@ -87,10 +87,18 @@
        is level with the numbers. */
     .page:not(.hero) { place-items: start center; padding-top: var(--top, 64px); }
     .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
-    html { scroll-snap-type: y mandatory; }
-    .page { scroll-snap-align: start; }
+    /* One part at a time, changed in place the way an e-ink page refreshes:
+       a negative of the new part, a blank screen, then the part itself. */
+    html, body { height: 100%; overflow: hidden; }
+    .page { position: fixed; inset: 0; overflow-y: auto; background: #fff; visibility: hidden; }
+    .page.on { visibility: visible; }
+    body.ink { animation: ink .36s step-end; }
+    @keyframes ink { 0% { filter: invert(1); } 40% { filter: invert(1) brightness(0); } 65% { filter: none; } }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    body.ink { animation: none; }
+  }
 
   /* Narrow screens: no numbers, the parts simply follow one another; the
      buttons move under the text and span its full width. */
@@ -183,28 +191,92 @@ cargo noxerve pack . -o dist</code></pre></div>
   <a href="#install" aria-label="Install">4</a>
 </nav>
 <script>
-  // Marks the number of the part that holds the middle of the screen. It runs
-  // when the page scrolls or resizes, and at no other time.
   const dots = [...document.querySelectorAll('.dots a')];
   const parts = dots.map((d) => document.getElementById(d.hash.slice(1)));
-  function mark() {
-    const middle = innerHeight / 2;
-    let current = 0;
-    parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= middle) current = i; });
-    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+  const book = matchMedia('(min-width: 761px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let at = Math.max(0, parts.findIndex((p) => '#' + p.id === location.hash));
+  let changing = false;
+
+  function number(i) { dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i))); }
+
+  // Wide screens: one part at a time. A change ends when its refresh ends,
+  // and until then no other change starts.
+  function open(i) {
+    i = Math.min(parts.length - 1, Math.max(0, i));
+    if (i === at || changing) return;
+    const from = parts[at], to = parts[i];
+    at = i;
+    number(i);
+    history.replaceState(null, '', '#' + to.id);
+    to.scrollTop = 0;
+    from.classList.remove('on'); to.classList.add('on');
+    if (still.matches) return;
+    changing = true;
+    document.body.classList.add('ink');
+    document.body.addEventListener('animationend', () => {
+      document.body.classList.remove('ink');
+      changing = false;
+    }, { once: true });
   }
-  // Every part is one screen tall and its text is centred, so the logo's
-  // distance from the top of the first part is where the numbers belong.
+  function settle() {
+    parts.forEach((p, j) => p.classList.toggle('on', book.matches && j === at));
+    if (!book.matches) parts[at].scrollIntoView();
+    number(at);
+  }
+
+  // A part taller than the screen scrolls first; a change starts only at its
+  // edge, and only on a new gesture, not on the tail of the last one.
+  let lastSize = 0, lastAt = 0;
+  addEventListener('wheel', (e) => {
+    if (!book.matches) return;
+    const p = parts[at], dir = Math.sign(e.deltaY);
+    const edge = dir > 0 ? p.scrollTop + p.clientHeight >= p.scrollHeight - 1 : p.scrollTop <= 0;
+    if (!dir || !edge) return;
+    e.preventDefault();
+    const size = Math.abs(e.deltaY), fresh = size > lastSize || e.timeStamp - lastAt > 150;
+    lastSize = size; lastAt = e.timeStamp;
+    if (fresh && size >= 4) open(at + dir);
+  }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (!book.matches) return;
+    const step = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? parts.length - 1 : step === undefined ? null : at + step;
+    if (to === null) return;
+    e.preventDefault();
+    open(to);
+  });
+  let touchY = null;
+  addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (!book.matches || touchY === null) return;
+    const dy = touchY - e.changedTouches[0].clientY;
+    if (Math.abs(dy) > 50) open(at + Math.sign(dy));
+    touchY = null;
+  }, { passive: true });
+  dots.forEach((d, i) => d.addEventListener('click', (e) => { if (book.matches) { e.preventDefault(); open(i); } }));
+
+  // Narrow screens scroll: the number follows the part that holds the
+  // middle of the screen.
+  addEventListener('scroll', () => {
+    if (book.matches) return;
+    const middle = innerHeight / 2;
+    parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= middle) at = i; });
+    number(at);
+  }, { passive: true });
+
+  // The logo's distance from the top of the first part is where the
+  // numbers, and the titles of the other parts, belong.
   const logo = document.querySelector('.logo'), hero = document.querySelector('.hero');
   function place() {
     const top = logo.getBoundingClientRect().top - hero.getBoundingClientRect().top;
     document.documentElement.style.setProperty('--top', top + 'px');
-    mark();
   }
-  addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', place);
+  book.addEventListener('change', settle);
   if (logo.complete) place(); else logo.addEventListener('load', place);
   place();
+  settle();
 </script>
 </body>
 </html>
