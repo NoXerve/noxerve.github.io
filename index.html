@@ -84,7 +84,9 @@
   .fig figcaption { margin-top: 20px; max-width: 46em; font-size: var(--small); line-height: 1.5; color: var(--grey); }
 
   /* Install: numbered commands. */
-  .install { display: grid; gap: 22px; }
+  /* minmax(0, 1fr): a long code line scrolls inside its block instead of
+     widening the page. */
+  .install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .install pre + pre { margin-top: 8px; }
   .install p { margin: 0 0 8px; font-size: var(--small); font-weight: 800; }
   .install p span { font-weight: 500; color: var(--grey); }
@@ -153,6 +155,8 @@
     .map { overflow-x: auto; margin-right: calc(-1 * var(--pad)); }
     .map img { width: 760px; max-width: none; }
     pre { padding: 14px 16px; }
+    /* Nothing may push the page wider than the phone. */
+    html, body { overflow-x: clip; }
   }
   @media (max-width: 560px) { :root { --pad: 24px; } .page { padding-top: 48px; padding-bottom: 48px; } }
 </style>
