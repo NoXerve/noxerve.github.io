@@ -144,7 +144,8 @@
     <p class="say">A self-organizing chimera of services, placed peer to peer, with no control plane.</p>
     <ol class="steps">
       <li><b>Chimera</b><span>The whole system: many services side by side on the same nodes, and none of them in charge.</span></li>
-      <li><b>Organs</b><span>The services. Each is written once, in any language, and shipped as one package: its WebAssembly DNA.</span></li>
+      <li><b>Organs</b><span>The services. Each is written once and shipped as one package.</span></li>
+      <li><b>DNA</b><span>WebAssembly. A service is written in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
       <li><b>Cells</b><span>The workers. Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
       <li><b>Nerves</b><span>The Rust runtime library in every cell. Cells signal each other directly, peer to peer.</span></li>
       <li><b>Endocrine</b><span>News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
