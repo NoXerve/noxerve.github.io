@@ -74,14 +74,13 @@
   /* Part numbers, at the right of the text block, level with the top of the
      logo: --top is the logo's distance from the top of its screen. */
   .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 1;
-          display: flex; gap: 6px; font-size: var(--small); font-variant-numeric: tabular-nums; }
+          display: flex; justify-content: center; width: 220px; gap: 6px; font-size: var(--small); font-variant-numeric: tabular-nums; }
   /* Unselected numbers in the grey of the lines under the statement; the
      selected one in the statement's ink and weight. */
   .dots a { display: block; padding: 4px 6px; color: var(--grey); font-weight: 500; text-decoration: none;
             line-height: 1; }
   .dots a:hover { color: var(--ink); }
   .dots a[aria-current="true"] { color: var(--ink); font-weight: 800; }
-  .dots a:last-child { margin-right: -6px; }
 
   @media (min-width: 761px) {
     :root { --pad: 64px; }
