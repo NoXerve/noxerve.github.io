@@ -81,12 +81,12 @@
   .map img { display: block; width: 100%; height: auto; }
   .fig { margin: 0; }
   .fig figcaption { margin-top: 20px; max-width: 46em; font-size: var(--small); line-height: 1.5; color: var(--grey); }
-  .fig figcaption p { margin: 0; }
+  .fig figcaption p { margin: 0; text-wrap: pretty; }
   .fig figcaption p + p { margin-top: 10px; }
   .fig figcaption b, .fig figcaption .lead-in { color: var(--ink); }
   .fig figcaption .lead-in { font-weight: 800; }
-  .fig figcaption a { color: inherit; text-decoration: none; }
-  .fig figcaption a:hover { color: var(--ink); }
+  .fig figcaption a { text-decoration: none; }
+  .fig figcaption a:hover b { color: var(--amber-deep); }
 
   /* Install: numbered commands. */
   /* minmax(0, 1fr): a long code line scrolls inside its block instead of
@@ -221,8 +221,8 @@
     <figure class="fig"><div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. Each service runs as many workers, each its own process that embeds the NoXerve runtime library; a stack is several workers of one service on one node. Workers talk peer to peer: a local link on the same node, QUIC with mutual TLS between nodes."></div>
       <figcaption>
         <p class="lead-in">NoXerve is two things, and nothing that runs by itself:</p>
-        <p><b>A protocol</b> (<a href="https://github.com/NoXerve/NoXerve/blob/master/docs/protocol.md"><code>docs/protocol.md</code></a>, <a href="https://github.com/NoXerve/NoXerve/tree/master/wit">WIT</a>, <a href="https://github.com/NoXerve/NoXerve/tree/master/spec/vectors">test vectors</a>): how the workers of a service find each other, admit and join each other, divide work by deterministic placement, call each other, lend each other callables and replicate their state, with no center.</p>
-        <p><b>A runtime library</b> (<a href="https://github.com/NoXerve/NoXerve/tree/master/crates/noxerve-runtime"><code>noxerve-runtime</code></a>, Rust): a program embeds it to become a worker of a service, answering calls with its own Rust functions or by hosting the service's WebAssembly component, or to become a client of a service.</p>
+        <p><a href="https://github.com/NoXerve/NoXerve/blob/master/docs/protocol.md"><b>A protocol</b></a>: how the workers of a service find each other, admit and join each other, divide work by deterministic placement, call each other, lend each other callables and replicate their state, with no center.</p>
+        <p><a href="https://github.com/NoXerve/NoXerve/tree/master/crates/noxerve-runtime"><b>A runtime library</b></a>: a program embeds it to become a worker of a service, answering calls with its own Rust functions or by hosting the service's WebAssembly component, or to become a client of a service.</p>
       </figcaption>
     </figure>
   </div>
