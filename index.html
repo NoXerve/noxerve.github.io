@@ -194,7 +194,7 @@
 <section class="page" id="how" aria-labelledby="how-h">
   <div class="in">
     <h2 id="how-h">From bottom to top.</h2>
-    <p class="say">A self-organizing chimera of services, placed peer to peer, with no control plane.</p>
+    <p class="say">A self-organizing chimera of services.</p>
     <ol class="steps">
       <li><b>Chimera</b><span><em>Your own system.</em> Assemble it from the services you choose: many side by side on the same nodes, and none of them in charge.</span></li>
       <li class="cut"><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
@@ -209,7 +209,7 @@
 <section class="page" id="nodes" aria-labelledby="nodes-h">
   <div class="in">
     <h2 id="nodes-h">From node to nodes.</h2>
-    <p class="say">Every service spreads its workers over the nodes.</p>
+    <p class="say">Placed peer to peer, with no control plane.</p>
     <figure class="fig"><div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. Each service runs as many workers, each its own process that embeds the NoXerve runtime library; a stack is several workers of one service on one node. Workers talk peer to peer: a local link on the same node, QUIC with mutual TLS between nodes."></div>
       <figcaption>Three nodes running services X and Y. Each card is one worker: its own process, with the runtime library inside. A stack is several workers of one service on one node. Workers on the same node share memory; workers on different nodes talk over QUIC with mutual TLS.</figcaption>
     </figure>
