@@ -216,7 +216,7 @@ cargo noxerve pack . -o dist</code></pre></div>
   const book = matchMedia('(min-width: 761px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let at = Math.max(0, parts.findIndex((p) => '#' + p.id === location.hash));
-  let changing = false;
+  let finish = null;
 
   function number(i) { dots.forEach((d, j) => d.setAttribute('aria-current', String(j === i))); }
 
@@ -224,19 +224,24 @@ cargo noxerve pack . -o dist</code></pre></div>
   // and until then no other change starts.
   function open(i) {
     i = Math.min(parts.length - 1, Math.max(0, i));
-    if (i === at || changing) return;
+    if (i === at) return;
+    // A new choice during a turn finishes that turn at once and starts its
+    // own, so every click and key is answered.
+    if (finish) finish();
     const from = parts[at], to = parts[i], side = i > at ? 'next' : 'back';
     at = i;
     number(i);
     history.replaceState(null, '', '#' + to.id);
     to.scrollTop = 0;
     if (still.matches) { from.classList.remove('on'); to.classList.add('on'); return; }
-    changing = true;
     to.classList.add(side);
-    to.addEventListener('animationend', () => {
+    const end = e => { if (!e || e.target === to) finish(); };
+    finish = () => {
+      to.removeEventListener('animationend', end);
       from.classList.remove('on'); to.classList.remove(side); to.classList.add('on');
-      changing = false;
-    }, { once: true });
+      finish = null;
+    };
+    to.addEventListener('animationend', end);
   }
   function settle() {
     parts.forEach((p, j) => p.classList.toggle('on', book.matches && j === at));
