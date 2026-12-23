@@ -44,17 +44,8 @@
            border: 3px solid var(--ink); transition: background .15s ease, color .15s ease; }
   .top a:hover { background: var(--ink); color: #fff; }
 
-  /* The other parts: a statement, one grey sentence, and rows. */
+  /* The other parts: a statement, one grey sentence, and what follows. */
   .say { font-size: 19px; line-height: 1.5; color: var(--grey); margin: 0 0 40px; max-width: 40em; }
-  .rows { display: grid; grid-template-columns: 1fr 1.5fr; column-gap: 48px; margin: 0; }
-  .rows > * { margin: 0; padding: 16px 0; border-top: 1px solid var(--rule); font-size: 18px; line-height: 1.45; }
-  .rows dt { font-weight: 800; }
-  .rows dd { color: #546e7a; }
-  .rows .head { font-size: 14px; font-weight: 500; color: var(--grey); border-top: 0; padding-top: 0; }
-  .props { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; margin: 0; }
-  .props div { border-top: 3px solid var(--ink); padding-top: 18px; }
-  .props dt { font-weight: 800; font-size: 22px; margin-bottom: 8px; }
-  .props dd { margin: 0; font-size: 18px; line-height: 1.45; color: #546e7a; }
 
   /* Steps: a grey number, a name, and what happens. */
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
@@ -73,8 +64,9 @@
         overflow-x: auto; font-size: 16px; line-height: 1.6; color: var(--ink); }
   pre code { font-size: inherit; }
 
-  /* Part numbers, at the top right of the text block. */
-  .dots { position: fixed; top: 36px; right: calc(50% - var(--w) / 2); z-index: 1;
+  /* Part numbers, at the right of the text block, level with the top of the
+     logo: --top is the logo's distance from the top of its screen. */
+  .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 1;
           display: flex; gap: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
   /* Unselected numbers in the grey of the lines under the statement; the
      selected one in the statement's ink and weight. */
@@ -102,15 +94,6 @@
     .top { gap: 12px; align-self: stretch; }
     .top a { width: auto; font-size: max(16px, var(--h) * 0.55); padding: 15px 0; border-width: 2.5px; }
     .say { font-size: 16px; margin-bottom: 28px; }
-    .rows { grid-template-columns: 1fr; }
-    .rows .head:nth-child(2) { display: none; }
-    .rows .head { padding-bottom: 4px; }
-    .rows > * { font-size: 16px; }
-    .rows dt { padding-bottom: 2px; }
-    .rows dd { border-top: 0; padding-top: 0; }
-    .props { grid-template-columns: 1fr; gap: 28px; }
-    .props dt { font-size: 19px; }
-    .props dd { font-size: 16px; }
     .steps li { grid-template-columns: 28px 1fr; font-size: 16px; }
     .steps span { grid-column: 2; }
     .install p { font-size: 16px; }
@@ -151,48 +134,6 @@
   </div>
 </section>
 
-<section class="page" id="declare" aria-labelledby="declare-h">
-  <div class="in">
-    <h2 id="declare-h">Declare what, never how.</h2>
-    <p class="say">A service says what it is. The runtime library decides the rest, and hides it from the service.</p>
-    <dl class="rows">
-      <dt class="head">The service declares</dt><dd class="head">The runtime library decides</dd>
-      <dt>The interfaces it exports and imports</dt><dd>Which worker answers each call, by key and by load, and whether it is local or remote</dd>
-      <dt>The state it keeps</dt><dd>Where the copies of that state live</dd>
-      <dt>What a node must offer to run it</dt><dd>Which nodes exist, and how they are configured</dd>
-      <dt>How far it may scale</dt><dd>How many workers run, on which nodes, and when they start, stop or move</dd>
-    </dl>
-  </div>
-</section>
-
-<section class="page" id="parallel" aria-labelledby="parallel-h">
-  <div class="in">
-    <h2 id="parallel-h">Parallel by default.</h2>
-    <p class="say">Every function states the laws it obeys. Each law is a freedom the runtime library takes, with the same results.</p>
-    <dl class="rows">
-      <dt class="head">The service declares</dt><dd class="head">The runtime library may then</dd>
-      <dt>Read-only or idempotent</dt><dd>Retry it on another worker, or send a second copy when the first is slow</dd>
-      <dt>Once, with an effect key</dt><dd>Retry it, because the effect is taken once per key</dd>
-      <dt>An associative combiner</dt><dd>Split the work anywhere and combine the parts in any grouping</dd>
-      <dt>A commutative combiner</dt><dd>Combine the parts in whatever order they arrive</dd>
-      <dt>State whose updates merge</dt><dd>Apply each update on any copy, in any order, with no agreement</dd>
-    </dl>
-  </div>
-</section>
-
-<section class="page" id="properties" aria-labelledby="properties-h">
-  <div class="in">
-    <h2 id="properties-h">Nothing in charge.</h2>
-    <p class="say">Four properties, each a precise guarantee with stated conditions.</p>
-    <dl class="props">
-      <div><dt>Fully distributed</dt><dd>Every worker runs the same code and holds the same role, and any worker can serve any call.</dd></div>
-      <div><dt>Zero center</dt><dd>No master, coordinator, registry or leader. Any worker can start a group or admit others.</dd></div>
-      <div><dt>Zero time</dt><dd>Physical time never decides correctness. Order and authority come from counters.</dd></div>
-      <div><dt>No planned downtime</dt><dd>Installing, updating, restarting and scaling a service never stop it from serving.</dd></div>
-    </dl>
-  </div>
-</section>
-
 <section class="page" id="install" aria-labelledby="install-h">
   <div class="in">
     <h2 id="install-h">Install.</h2>
@@ -215,10 +156,7 @@ cargo noxerve pack . -o dist</code></pre></div>
 <nav class="dots" aria-label="Parts of the page">
   <a href="#noxerve" aria-label="NoXerve">1</a>
   <a href="#how" aria-label="How it works">2</a>
-  <a href="#declare" aria-label="Declare what, never how">3</a>
-  <a href="#parallel" aria-label="Parallel by default">4</a>
-  <a href="#properties" aria-label="Nothing in charge">5</a>
-  <a href="#install" aria-label="Install">6</a>
+  <a href="#install" aria-label="Install">3</a>
 </nav>
 <script>
   // Marks the number of the part that holds the middle of the screen. It runs
@@ -231,9 +169,18 @@ cargo noxerve pack . -o dist</code></pre></div>
     parts.forEach((p, i) => { if (p.getBoundingClientRect().top <= middle) current = i; });
     dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
   }
+  // Every part is one screen tall and its text is centred, so the logo's
+  // distance from the top of the first part is where the numbers belong.
+  const logo = document.querySelector('.logo'), hero = document.querySelector('.hero');
+  function place() {
+    const top = logo.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+    document.documentElement.style.setProperty('--top', top + 'px');
+    mark();
+  }
   addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
-  mark();
+  addEventListener('resize', place);
+  if (logo.complete) place(); else logo.addEventListener('load', place);
+  place();
 </script>
 </body>
 </html>
