@@ -62,8 +62,6 @@
                   border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
   /* What each name stands for, in ink; the rest stays grey. */
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
-  /* What NoXerve itself provides, underlined in the logo's amber. */
-  .steps .ours em { text-decoration: underline 3px var(--amber); text-underline-offset: 6px; text-decoration-skip-ink: none; }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: var(--grey); }
@@ -164,8 +162,8 @@
     <ol class="steps">
       <li><b>Chimera</b><span><em>The whole system.</em> Many services side by side on the same nodes, and none of them in charge.</span></li>
       <li><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
-      <li class="ours"><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
-      <li class="ours"><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
+      <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
+      <li><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
       <li><b>DNA</b><span><em>WebAssembly.</em> A service is written in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
     </ol>
