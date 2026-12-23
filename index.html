@@ -93,8 +93,8 @@
         overflow-x: auto; font-size: var(--small); line-height: 1.6; color: var(--ink); }
   pre code { font-size: inherit; }
 
-  /* Part numbers, at the right of the text block, level with the top of the
-     logo: --top is the logo's distance from the top of its screen. */
+  /* Part numbers, at the right of the text block: --top is the logo's
+     distance from the top of its screen before the first part's lift. */
   .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 3;
           display: flex; justify-content: flex-end; width: 220px; padding-right: 6px; box-sizing: border-box; gap: 6px; font-size: var(--small); font-variant-numeric: tabular-nums; }
   /* Unselected numbers in the grey of the lines under the statement; the
@@ -114,15 +114,14 @@
 
   @media (min-width: 761px) {
     :root { --pad: 64px; }
-    /* The numbers sit level with the top of the logo; each title starts at
-       the logo's height, moved by --nudge so its capitals are centred on the
-       numbers' capitals. */
+    /* Each title starts at --top, moved by --nudge so its capitals are
+       centred on the numbers' capitals. */
     .page:not(.hero) { place-items: start center; padding-top: calc(var(--top, 64px) + var(--nudge, 0px)); }
     /* The first part sits a little above the middle of its screen; the
        numbers and the other parts keep the height its logo would have in
        the middle (--top). */
     .hero .in { transform: translateY(-0.75vh); }
-    .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
+    .page:not(.hero) h2 { line-height: 1; }
   }
   /* One part at a time, on every screen, turned like a page on an e-ink
      reader: nothing moves; a soft edge sweeps across and the new part appears
@@ -361,35 +360,36 @@ cargo noxerve pack . -o dist</code></pre></div>
   // The logo's distance from the top of the first part is where the
   // numbers, and the titles of the other parts, belong.
   const logo = document.querySelector('.logo'), hero = document.querySelector('.hero');
-  // Where a line of text sits, and the top of its capitals: the baseline
-  // less the height of a capital in its font.
-  const pen = document.createElement('canvas').getContext('2d');
-  function line(el) {
-    const mark = document.createElement('span');
-    mark.style.cssText = 'display: inline-block; width: 0; height: 0; vertical-align: baseline';
-    el.appendChild(mark);
-    const base = mark.getBoundingClientRect().top;
-    mark.remove();
-    const font = getComputedStyle(el);
-    pen.font = `${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
-    return { base, cap: base - pen.measureText('F').actualBoundingBoxAscent };
+  // The middle of each line's capitals: an empty box one capital high on
+  // its baseline. All boxes go in before the one read, so it lays out once.
+  function capitals(...lines) {
+    const marks = lines.map((el) => {
+      const mark = document.createElement('span');
+      mark.style.cssText = 'display: inline-block; width: 0; height: 0.7em; height: 1cap; vertical-align: baseline';
+      return el.appendChild(mark);
+    });
+    const mids = marks.map((m) => { const r = m.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+    marks.forEach((m) => m.remove());
+    return mids;
   }
   const title = parts[1].querySelector('h2');
+  // Wide screens only: on phones the numbers sit at the top of the screen.
+  // Everything is read before anything is written. A change of --top moves
+  // the numbers and the titles alike, so the nudge is a correction of the
+  // nudge in place.
   function place() {
+    if (innerWidth <= 760) return;
     const root = document.documentElement.style;
     // Less the first part's lift, so --top stays put.
-    const lift = new DOMMatrix(getComputedStyle(hero.querySelector('.in')).transform).m42;
+    const lift = new DOMMatrix(getComputedStyle(logo.parentElement).transform).m42;
     const top = logo.getBoundingClientRect().top - hero.getBoundingClientRect().top - lift;
+    const [numbers, line] = capitals(dots[0], title);
+    const nudge = (parseFloat(root.getPropertyValue('--nudge')) || 0) + numbers - (line + parts[1].scrollTop);
     root.setProperty('--top', top + 'px');
-    root.setProperty('--nudge', '0px');
-    if (innerWidth <= 760) return;
-    const page = parts[1], at = page.getBoundingClientRect().top - page.scrollTop;
-    const t = line(title), n = line(dots[0]);
-    const mid = (l) => (l.cap + l.base) / 2;
-    root.setProperty('--nudge', (mid(n) - (mid(t) - at)) + 'px');
+    root.setProperty('--nudge', nudge + 'px');
   }
   addEventListener('resize', place);
-  if (logo.complete) place(); else logo.addEventListener('load', place);
+  logo.addEventListener('load', place, { once: true });
   document.fonts.ready.then(place);
   place();
   settle();
