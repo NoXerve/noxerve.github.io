@@ -17,7 +17,7 @@
      of the text block show which part is in view; on narrow screens the parts
      follow one another and the page simply scrolls. */
   @property --edge { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-  :root { --ink: #263238; --amber: #FBC02D; --grey: #9aa0a3; --rule: #e4e6e7; --pad: 32px; --side: 268px;
+  :root { --ink: #263238; --amber: #FBC02D; --amber-deep: #FE880D; --grey: #9aa0a3; --rule: #e4e6e7; --pad: 32px; --side: 268px;
           --w: min(960px, 100vw - 2 * var(--pad));
           --h: min(44px, (var(--w) - var(--side)) / 12);
           --mid: max(16px, var(--h) * 0.5); --small: calc(var(--h) * 0.4545); }
@@ -62,8 +62,8 @@
                   border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
   /* What each name stands for, in ink; the rest stays grey. */
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
-  /* The one part a person writes, marked in the logo's amber. */
-  .steps em.mark { color: var(--amber); }
+  /* The one part a person writes, in the deep end of the logo's amber. */
+  .steps em.mark { color: var(--amber-deep); }
   /* The SDK: the line between what NoXerve runs (above) and the code a
      person writes (below). */
   .steps .sdk { position: relative; margin-top: 32px; }
