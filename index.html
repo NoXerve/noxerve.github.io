@@ -64,12 +64,10 @@
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
   /* The one part a person writes, in the deep end of the logo's amber. */
   .steps em.mark { color: var(--amber-deep); }
-  /* Two lines across the rows: in ink between the system you assemble
-     (above) and its services, in amber between what NoXerve runs (above)
-     and the code a person writes (below). */
-  .steps .cut, .steps .sdk { position: relative; margin-top: 32px; }
-  .steps .cut::before, .steps .sdk::before { content: ""; position: absolute; left: 0; right: 0; top: -25.5px; height: 3px; background: var(--ink); }
-  .steps .sdk::before { background: var(--amber); }
+  /* A line across the rows, between the system you assemble (above) and
+     its services. */
+  .steps .cut { position: relative; margin-top: 32px; }
+  .steps .cut::before { content: ""; position: absolute; left: 0; right: 0; top: -25.5px; height: 3px; background: var(--ink); }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: var(--grey); }
@@ -186,7 +184,7 @@
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
       <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
       <li><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
-      <li class="sdk"><b>DNA</b><span><em>WebAssembly.</em> <em class="mark">The part you design.</em> Write a service in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
+      <li><b>DNA</b><span><em>WebAssembly.</em> <em class="mark">The part you design.</em> Write a service in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
     </ol>
   </div>
 </section>
