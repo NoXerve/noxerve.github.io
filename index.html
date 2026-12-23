@@ -83,7 +83,8 @@
   .fig figcaption { margin-top: 20px; max-width: 46em; font-size: var(--small); line-height: 1.5; color: var(--grey); }
   .fig figcaption p { margin: 0; }
   .fig figcaption p + p { margin-top: 10px; }
-  .fig figcaption b { color: var(--ink); }
+  .fig figcaption b, .fig figcaption .lead-in { color: var(--ink); }
+  .fig figcaption .lead-in { font-weight: 800; }
 
   /* Install: numbered commands. */
   /* minmax(0, 1fr): a long code line scrolls inside its block instead of
@@ -217,7 +218,7 @@
     <p class="say">Placed peer to peer, with no control plane.</p>
     <figure class="fig"><div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. Each service runs as many workers, each its own process that embeds the NoXerve runtime library; a stack is several workers of one service on one node. Workers talk peer to peer: a local link on the same node, QUIC with mutual TLS between nodes."></div>
       <figcaption>
-        <p>NoXerve is two things, and nothing that runs by itself:</p>
+        <p class="lead-in">NoXerve is two things, and nothing that runs by itself:</p>
         <p><b>A protocol</b> (<code>docs/protocol.md</code>, WIT, test vectors): how the workers of a service find each other, admit and join each other, divide work by deterministic placement, call each other, lend each other callables and replicate their state, with no center.</p>
         <p><b>A runtime library</b> (<code>noxerve-runtime</code>, Rust): a program embeds it to become a worker of a service, answering calls with its own Rust functions or by hosting the service's WebAssembly component, or to become a client of a service.</p>
       </figcaption>
