@@ -203,10 +203,10 @@
     <dl class="props">
       <div><dt>Install services like apps</dt><dd>Pick a service someone published and install it. It comes as one signed .nox file, and your cluster runs it.</dd></div>
       <div><dt>WebAssembly</dt><dd>Write a service in any language that builds to WebAssembly. It runs in a sandbox and can only reach what it asks for.</dd></div>
-      <div><dt>Fully distributed</dt><dd>Every worker runs the same code and holds the same role, and any worker can serve any call.</dd></div>
-      <div><dt>Zero center</dt><dd>No master, coordinator, registry or leader. Any worker can start a group or admit others.</dd></div>
-      <div><dt>Zero time</dt><dd>Physical time never decides correctness. Order and authority come from counters.</dd></div>
-      <div><dt>No planned downtime</dt><dd>Installing, updating, restarting and scaling a service never stop it from serving.</dd></div>
+      <div><dt>Fully distributed</dt><dd>Every worker runs the same code and does the same job, so any of them can answer any call.</dd></div>
+      <div><dt>Zero center</dt><dd>There is no master, leader or registry to lose. Any worker can start a group or let others in.</dd></div>
+      <div><dt>Zero time</dt><dd>Clocks never decide who is right. The order of events comes from counters instead.</dd></div>
+      <div><dt>No planned downtime</dt><dd>Installing, updating, restarting or scaling a service never stops it from serving.</dd></div>
     </dl>
   </div>
 </section>
