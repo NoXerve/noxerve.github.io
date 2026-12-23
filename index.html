@@ -62,8 +62,8 @@
                   border-bottom: 3px solid var(--ink); border-right: 3px solid var(--ink); transform: rotate(45deg); }
   /* What each name stands for, in ink; the rest stays grey. */
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
-  /* The SDK: the line between the code a person writes (above) and what
-     NoXerve runs from it (below). */
+  /* The SDK: the line between what NoXerve runs (above) and the code a
+     person writes (below). */
   .steps .sdk { position: relative; margin-top: 54px; }
   .steps .sdk::before { content: ""; position: absolute; left: 0; right: 0; top: -25.5px; height: 3px; background: var(--amber); }
   .steps .sdk::after { content: "SDK"; position: absolute; left: 110px; transform: translateX(-50%); top: -48.5px;
@@ -164,15 +164,15 @@
 
 <section class="page" id="how" aria-labelledby="how-h">
   <div class="in">
-    <h2 id="how-h">How it works.</h2>
+    <h2 id="how-h">From top to bottom.</h2>
     <p class="say">A self-organizing chimera of services, placed peer to peer, with no control plane.</p>
     <ol class="steps">
-      <li><b>DNA</b><span><em>WebAssembly.</em> The part you design: a service, in any language that builds to it. The same sandboxed code runs on every node.</span></li>
-      <li class="sdk"><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
-      <li><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
-      <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
-      <li><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
       <li><b>Chimera</b><span><em>Your own system.</em> Assemble it from the services you choose: many side by side on the same nodes, and none of them in charge.</span></li>
+      <li><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
+      <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
+      <li><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
+      <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
+      <li class="sdk"><b>DNA</b><span><em>WebAssembly.</em> The part you design: a service, in any language that builds to it. The same sandboxed code runs on every node.</span></li>
     </ol>
   </div>
 </section>
@@ -213,7 +213,7 @@ cargo noxerve pack . -o dist</code></pre></div>
 
 <nav class="dots" aria-label="Parts of the page">
   <a href="#noxerve" aria-label="NoXerve">1</a>
-  <a href="#how" aria-label="How it works">2</a>
+  <a href="#how" aria-label="From top to bottom">2</a>
   <a href="#properties" aria-label="Features">3</a>
   <a href="#install" aria-label="Get started">4</a>
 </nav>
