@@ -77,7 +77,9 @@
 
   /* Properties: four, two by two. */
   .props { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; margin: 0; }
-  .props dt { font-weight: 800; font-size: var(--mid); margin-bottom: 8px; }
+  /* Each feature's name in the same box as the names on the part before. */
+  .props dt { font-weight: 800; font-size: var(--mid); line-height: 1; padding: 18px 0; text-align: center;
+              border: 3px solid var(--ink); margin-bottom: 14px; }
   .props dd { margin: 0; font-size: var(--small); line-height: 1.5; color: var(--grey); }
 
   /* Install: numbered commands. */
@@ -140,6 +142,7 @@
     .steps::before, .steps::after { display: none; }
     .steps b { padding: 15px 0; border-width: 2.5px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
+    .props dt { padding: 15px 0; border-width: 2.5px; }
     pre { padding: 14px 16px; }
   }
   @media (max-width: 560px) { :root { --pad: 24px; } .page { padding-top: 48px; padding-bottom: 48px; } }
