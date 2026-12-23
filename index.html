@@ -114,10 +114,11 @@
 
   @media (min-width: 761px) {
     :root { --pad: 64px; }
-    /* The parts after the first all start at one height, --start: low
-       enough to centre the shortest of them, never above the logo. So the
-       titles sit at one place on every part. */
-    .page:not(.hero) { place-items: start center; padding-top: var(--start, var(--top, 64px)); }
+    /* The numbers sit on the line a title would have at the logo's height
+       (--drop); each title then moves down by --nudge, so its capitals are
+       centred on the numbers' capitals. */
+    .page:not(.hero) { place-items: start center; padding-top: calc(var(--top, 64px) + var(--nudge, 0px)); }
+    .dots { top: calc(var(--top, 64px) + var(--drop, 0px)); }
     .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
   }
   /* One part at a time, on every screen, turned like a page on an e-ink
@@ -357,14 +358,33 @@ cargo noxerve pack . -o dist</code></pre></div>
   // The logo's distance from the top of the first part is where the
   // numbers, and the titles of the other parts, belong.
   const logo = document.querySelector('.logo'), hero = document.querySelector('.hero');
+  // Where a line of text sits, and the top of its capitals: the baseline
+  // less the height of a capital in its font.
+  const pen = document.createElement('canvas').getContext('2d');
+  function line(el) {
+    const mark = document.createElement('span');
+    mark.style.cssText = 'display: inline-block; width: 0; height: 0; vertical-align: baseline';
+    el.appendChild(mark);
+    const base = mark.getBoundingClientRect().top;
+    mark.remove();
+    const font = getComputedStyle(el);
+    pen.font = `${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
+    return { base, cap: base - pen.measureText('F').actualBoundingBoxAscent };
+  }
+  const title = parts[1].querySelector('h2');
   function place() {
     const root = document.documentElement.style;
     const top = logo.getBoundingClientRect().top - hero.getBoundingClientRect().top;
     root.setProperty('--top', top + 'px');
+    root.setProperty('--drop', '0px');
+    root.setProperty('--nudge', '0px');
     if (innerWidth <= 760) return;
-    // The height that centres the shortest part after the first.
-    const shortest = Math.min(...parts.slice(1).map((p) => p.querySelector('.in').getBoundingClientRect().height));
-    root.setProperty('--start', Math.max(top, (innerHeight - shortest) / 2) + 'px');
+    const page = parts[1], at = page.getBoundingClientRect().top - page.scrollTop;
+    const t = line(title), n = line(dots[0]);
+    const drop = (t.base - at) - n.base;
+    root.setProperty('--drop', drop + 'px');
+    const mid = (l) => (l.cap + l.base) / 2;
+    root.setProperty('--nudge', (mid(n) + drop - (mid(t) - at)) + 'px');
   }
   addEventListener('resize', place);
   if (logo.complete) place(); else logo.addEventListener('load', place);
