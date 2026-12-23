@@ -83,13 +83,9 @@
   .fig { margin: 0; }
   .fig figcaption { margin-top: 20px; max-width: 46em; font-size: var(--small); line-height: 1.5; color: var(--grey); }
 
-  /* Set it up: three plain steps, no commands. */
-  .setup { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
-  .setup b { display: block; font-weight: 800; font-size: var(--mid); margin-bottom: 8px; }
-  .setup span { display: block; font-size: var(--small); line-height: 1.5; color: var(--grey); }
-
   /* Install: numbered commands. */
   .install { display: grid; gap: 22px; }
+  .install pre + pre { margin-top: 8px; }
   .install p { margin: 0 0 8px; font-size: var(--small); font-weight: 800; }
   .install p span { font-weight: 500; color: var(--grey); }
   pre { margin: 0; padding: 16px 20px; background: #f6f7f7; border-left: 3px solid var(--amber);
@@ -218,11 +214,19 @@
   <div class="in">
     <h2 id="setup-h">Get started.</h2>
     <p class="say">Coming soon: three steps to your own cluster.</p>
-    <ol class="setup">
-      <li><b>1. Put NoXerve on your devices</b><span>Install NoxSystem, the default program that runs NoXerve, on each computer you want in your cluster. Any program built on NoXerve can take its place.</span></li>
-      <li><b>2. Join them</b><span>Start a cluster on one device, then let the others in. They link up on their own.</span></li>
-      <li><b>3. Install services</b><span>Pick the services you want and install each once. They spread across your devices by themselves.</span></li>
-    </ol>
+    <div class="install">
+      <div><p>1. Put NoxSystem on each device <span>the default program that runs NoXerve; its installer is coming soon</span></p></div>
+      <div><p>2. Join them <span>in node.toml on each device (the first leaves out join), then start it</span></p>
+<pre><code>data-dir = "noxsys"
+listen = ["quic://0.0.0.0:7401"]
+join = ["quic://first-device:7401"]
+credential = "admission.cred"</code></pre>
+<pre><code>noxsysd --config node.toml</code></pre></div>
+      <div><p>3. Install services <span>from any device</span></p>
+<pre><code>noxsys --config node.toml install hello.nox
+noxsys --config node.toml start org.noxerve.example.hello
+noxsys --config node.toml status</code></pre></div>
+    </div>
   </div>
 </section>
 
