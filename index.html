@@ -78,6 +78,10 @@
 
   @media (min-width: 761px) {
     :root { --pad: 64px; }
+    /* The parts after the first start at the logo's height, so each title
+       is level with the numbers. */
+    .page:not(.hero) { place-items: start center; padding-top: var(--top, 64px); }
+    .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
     html { scroll-snap-type: y mandatory; }
     .page { scroll-snap-align: start; }
   }
@@ -123,13 +127,13 @@
 <section class="page" id="how" aria-labelledby="how-h">
   <div class="in">
     <h2 id="how-h">How it works.</h2>
-    <p class="say">From one package to a group of workers that runs itself.</p>
+    <p class="say">Workers are cells: the same code, and none of them in charge.</p>
     <ol class="steps">
-      <li><b>Write</b><span>A service in any language that builds to a WebAssembly component, with a manifest that declares its interfaces, its state and what it needs from a node.</span></li>
-      <li><b>Pack</b><span><code>cargo noxerve pack</code> checks the component against the manifest and makes one self-contained <code>.nox</code> package.</span></li>
-      <li><b>Join</b><span>Its workers find each other: a newcomer joins through any worker, and gossip keeps every worker's view of the group.</span></li>
-      <li><b>Place</b><span>From the same view, every worker computes which worker answers each key and where each copy of state lives. Nothing is assigned.</span></li>
-      <li><b>Recover</b><span>A worker that fails leaves every view. Its keys move to the others, and calls are retried as their laws allow.</span></li>
+      <li><b>DNA</b><span>One package holds the code and what it needs. Every worker carries the same copy.</span></li>
+      <li><b>Differentiation</b><span>Same code, different roles. Each worker reads the group and takes its part.</span></li>
+      <li><b>Homeostasis</b><span>The group returns by itself to what the service declared, and stays there.</span></li>
+      <li><b>Regeneration</b><span>When a worker dies, the others take over its work and restore what it held.</span></li>
+      <li><b>Immune response</b><span>A worker caught lying is removed.</span></li>
     </ol>
   </div>
 </section>
