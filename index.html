@@ -259,6 +259,23 @@
   </div>
 </section>
 
+<section class="page" id="lifting" aria-labelledby="lifting-h">
+  <div class="in">
+    <h2 id="lifting-h">Declarative services.</h2>
+    <p class="say">Declare what your service is, and NoXerve decides how it runs.</p>
+    <dl class="props">
+      <div><dt>Function laws</dt><dd>Declare a function idempotent, and NoXerve may retry it on another worker when one fails.</dd></div>
+      <div><dt>Combiner laws</dt><dd>Declare a combiner commutative, and answers from many workers combine in any order.</dd></div>
+      <div><dt>State kinds</dt><dd>Choose a map, register or blob, and each pays only for the agreement it needs.</dd></div>
+      <div><dt>Keys, not addresses</dt><dd>Calls by key stay on one worker, and none gets over 1.25 times the average load.</dd></div>
+      <div><dt>Storage spaces</dt><dd>Declare a space and its size. The host mounts it in the sandbox and enforces the limit.</dd></div>
+      <div><dt>Shared chunks</dt><dd>Blobs are kept as hashed chunks, so content that files share is stored once.</dd></div>
+      <div><dt>Effect keys</dt><dd>Give a once call an effect key, and retries on any worker still run it once.</dd></div>
+      <div><dt>Deadlines</dt><dd>A call without a deadline does not compile, and every task it starts ends with it.</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="page" id="setup" aria-labelledby="setup-h">
   <div class="in">
     <h2 id="setup-h">Get started.</h2>
@@ -303,8 +320,9 @@ cargo noxerve pack . -o dist</code></pre></div>
   <a href="#how" aria-label="From bottom to top">2</a>
   <a href="#nodes" aria-label="From node to nodes">3</a>
   <a href="#properties" aria-label="Features">4</a>
-  <a href="#setup" aria-label="Get started">5</a>
-  <a class="dev" href="#install" aria-label="Design your own services">6</a>
+  <a href="#lifting" aria-label="Declarative services">5</a>
+  <a href="#setup" aria-label="Get started">6</a>
+  <a class="dev" href="#install" aria-label="Design your own services">7</a>
 </nav>
 <script>
   const dots = [...document.querySelectorAll('.dots a')];
