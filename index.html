@@ -56,6 +56,12 @@
   .steps span { color: #546e7a; }
   code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88em; }
 
+  /* Properties: four, two by two. */
+  .props { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; margin: 0; }
+  .props div { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .props dt { font-weight: 800; font-size: 22px; margin-bottom: 8px; }
+  .props dd { margin: 0; font-size: 18px; line-height: 1.45; color: #546e7a; }
+
   /* Install: numbered commands. */
   .install { display: grid; gap: 22px; }
   .install p { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
@@ -101,6 +107,9 @@
     .steps li { grid-template-columns: 28px 1fr; font-size: 16px; }
     .steps span { grid-column: 2; }
     .install p { font-size: 16px; }
+    .props { grid-template-columns: 1fr; gap: 28px; }
+    .props dt { font-size: 19px; }
+    .props dd { font-size: 16px; }
     pre { font-size: 13.5px; padding: 14px 16px; }
   }
   @media (max-width: 560px) { :root { --pad: 24px; } .page { padding-top: 48px; padding-bottom: 48px; } }
@@ -127,14 +136,27 @@
 <section class="page" id="how" aria-labelledby="how-h">
   <div class="in">
     <h2 id="how-h">How it works.</h2>
-    <p class="say">Workers are cells: the same code, and none of them in charge.</p>
+    <p class="say">A self-organizing chimera of services, placed peer to peer, with no control plane.</p>
     <ol class="steps">
-      <li><b>DNA</b><span>One package holds the code and what it needs. Every worker carries the same copy.</span></li>
-      <li><b>Differentiation</b><span>Same code, different roles. Each worker reads the group and takes its part.</span></li>
-      <li><b>Homeostasis</b><span>The group returns by itself to what the service declared, and stays there.</span></li>
-      <li><b>Regeneration</b><span>When a worker dies, the others take over its work and restore what it held.</span></li>
-      <li><b>Immune response</b><span>A worker caught lying is removed.</span></li>
+      <li><b>Chimera</b><span>The whole system: many services side by side on the same nodes, and none of them in charge.</span></li>
+      <li><b>Organs</b><span>The services. Each is written once, in any language, and shipped as one package: its WebAssembly DNA.</span></li>
+      <li><b>Cells</b><span>The workers. Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
+      <li><b>Nerves</b><span>The Rust runtime library in every cell. Cells signal each other directly, peer to peer.</span></li>
+      <li><b>Endocrine</b><span>News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="page" id="properties" aria-labelledby="properties-h">
+  <div class="in">
+    <h2 id="properties-h">Guaranteed.</h2>
+    <p class="say">Four properties, each a precise guarantee with stated conditions.</p>
+    <dl class="props">
+      <div><dt>Fully distributed</dt><dd>Every worker runs the same code and holds the same role, and any worker can serve any call.</dd></div>
+      <div><dt>Zero center</dt><dd>No master, coordinator, registry or leader. Any worker can start a group or admit others.</dd></div>
+      <div><dt>Zero time</dt><dd>Physical time never decides correctness. Order and authority come from counters.</dd></div>
+      <div><dt>No planned downtime</dt><dd>Installing, updating, restarting and scaling a service never stop it from serving.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -160,7 +182,8 @@ cargo noxerve pack . -o dist</code></pre></div>
 <nav class="dots" aria-label="Parts of the page">
   <a href="#noxerve" aria-label="NoXerve">1</a>
   <a href="#how" aria-label="How it works">2</a>
-  <a href="#install" aria-label="Install">3</a>
+  <a href="#properties" aria-label="Guaranteed">3</a>
+  <a href="#install" aria-label="Install">4</a>
 </nav>
 <script>
   // Marks the number of the part that holds the middle of the screen. It runs
