@@ -82,7 +82,7 @@
   .fig { margin: 0; }
   .fig figcaption { margin-top: 20px; font-size: var(--small); line-height: 1.5; color: var(--grey); }
   .fig figcaption p { margin: 0; }
-  .fig figcaption .lead-in { margin-bottom: 24px; color: var(--ink); font-weight: 800; }
+  .fig figcaption .lead-in { margin-bottom: 24px; text-align: center; color: var(--ink); font-weight: 800; }
   /* The two things side by side, like the features. */
   /* The two parts side by side: each name in a box like the bottom-to-top
      part, what it is below it. */
@@ -229,7 +229,7 @@
     <p class="say">Placed peer to peer, with no control plane.</p>
     <figure class="fig"><div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. Each service runs as many workers, each its own process that embeds the NoXerve runtime library; a stack is several workers of one service on one node. Workers talk peer to peer: a local link on the same node, QUIC with mutual TLS between nodes."></div>
       <figcaption>
-        <p class="lead-in">NoXerve is two things, and nothing that runs by itself:</p>
+        <p class="lead-in">NoXerve is two things, and nothing that runs by itself</p>
         <div class="two">
           <p><b>A protocol</b><span>(<a href="https://github.com/NoXerve/NoXerve/blob/master/docs/protocol.md">docs/protocol.md</a>, <a href="https://github.com/NoXerve/NoXerve/tree/master/wit">WIT</a>, <a href="https://github.com/NoXerve/NoXerve/tree/master/spec/vectors">test vectors</a>): how the workers of a service find each other, admit and join each other, divide work by deterministic placement, call each other, lend each other callables and replicate their state, with no center.</span></p>
           <p><b>A runtime library</b><span>(<a href="https://github.com/NoXerve/NoXerve/tree/master/crates/noxerve-runtime">noxerve-runtime</a>, Rust): a program embeds it to become a worker of a service, answering calls with its own Rust functions or by hosting the service's WebAssembly component, or to become a client of a service.</span></p>
