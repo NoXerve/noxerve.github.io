@@ -116,8 +116,9 @@
     :root { --pad: 64px; }
     /* The parts after the first start at the logo's height, so each title
        is level with the numbers. */
-    /* --lift raises the titles so they share the numbers' baseline. */
-    .page:not(.hero) { place-items: start center; padding-top: calc(var(--top, 64px) - var(--lift, 0px)); }
+    .page:not(.hero) { place-items: start center; padding-top: var(--top, 64px); }
+    /* --drop lowers the numbers onto the titles' baseline. */
+    .dots { top: calc(var(--top, 64px) + var(--drop, 0px)); }
     .page:not(.hero) h2 { line-height: 1; margin-top: -0.06em; }
   }
   /* One part at a time, on every screen, turned like a page on an e-ink
@@ -351,7 +352,8 @@ cargo noxerve pack . -o dist</code></pre></div>
     if (Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) && (dy > 0 ? touch.end : touch.start)) open(at + Math.sign(dy));
     touch = null;
   }, { passive: true });
-  dots.forEach((d, i) => d.addEventListener('click', (e) => { e.preventDefault(); open(i); }));
+  // A click (detail > 0) leaves no focus box behind; a key press keeps it.
+  dots.forEach((d, i) => d.addEventListener('click', (e) => { e.preventDefault(); if (e.detail) d.blur(); open(i); }));
 
   // The logo's distance from the top of the first part is where the
   // numbers, and the titles of the other parts, belong.
@@ -370,11 +372,11 @@ cargo noxerve pack . -o dist</code></pre></div>
     const root = document.documentElement.style;
     const top = logo.getBoundingClientRect().top - hero.getBoundingClientRect().top;
     root.setProperty('--top', top + 'px');
-    // On wide screens the titles share the numbers' baseline.
-    if (getComputedStyle(nav).display === 'none' || innerWidth <= 760) { root.setProperty('--lift', '0px'); return; }
-    const lift = parseFloat(root.getPropertyValue('--lift')) || 0;
+    // On wide screens the numbers sit on the titles' baseline.
+    if (innerWidth <= 760) { root.setProperty('--drop', '0px'); return; }
+    const drop = parseFloat(root.getPropertyValue('--drop')) || 0;
     const page = parts[1], titleLine = baseline(title) - page.getBoundingClientRect().top + page.scrollTop;
-    root.setProperty('--lift', (lift + titleLine - baseline(dots[0])) + 'px');
+    root.setProperty('--drop', (drop + titleLine - baseline(dots[0])) + 'px');
   }
   addEventListener('resize', place);
   if (logo.complete) place(); else logo.addEventListener('load', place);
