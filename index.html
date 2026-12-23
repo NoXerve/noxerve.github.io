@@ -18,7 +18,8 @@
      follow one another and the page simply scrolls. */
   :root { --ink: #263238; --grey: #9aa0a3; --rule: #e4e6e7; --pad: 32px; --side: 268px;
           --w: min(960px, 100vw - 2 * var(--pad));
-          --h: min(44px, (var(--w) - var(--side)) / 12); }
+          --h: min(44px, (var(--w) - var(--side)) / 12);
+          --mid: max(16px, var(--h) * 0.5); --small: calc(var(--h) * 0.4545); }
   html { scroll-behavior: smooth; }
   html, body { margin: 0; background: #fff; }
   body {
@@ -34,46 +35,46 @@
   .row { display: flex; justify-content: space-between; align-items: center; gap: 48px; margin-top: calc(var(--h) * 2); }
   h1, h2 { font-weight: 800; font-size: var(--h); line-height: 1.18; letter-spacing: -0.005em; margin: 0 0 calc(var(--h) * 0.32); }
   h1 { white-space: nowrap; }
-  .lead { font-size: calc(var(--h) * 0.4545); line-height: 1.5; color: var(--grey); margin: 0; white-space: nowrap; }
+  .lead { font-size: var(--small); line-height: 1.5; color: var(--grey); margin: 0; white-space: nowrap; }
   .lead a { color: inherit; text-decoration: none; }
   .lead a:hover { color: var(--ink); }
   /* The two buttons are always one above the other. */
   .top { display: flex; flex-direction: column; gap: 16px; flex: none; }
   .top a { display: block; width: 220px; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
-           font-weight: 800; font-size: 22px; color: var(--ink); text-decoration: none;
+           font-weight: 800; font-size: var(--mid); color: var(--ink); text-decoration: none;
            border: 3px solid var(--ink); transition: background .15s ease, color .15s ease; }
   .top a:hover { background: var(--ink); color: #fff; }
 
   /* The other parts: a statement, one grey sentence, and what follows. */
-  .say { font-size: 19px; line-height: 1.5; color: var(--grey); margin: 0 0 40px; max-width: 40em; }
+  .say { font-size: var(--small); line-height: 1.5; color: var(--grey); margin: 0 0 40px; max-width: 40em; }
 
   /* Steps: a grey number, a name, and what happens. */
   .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
   .steps li { counter-increment: step; display: grid; grid-template-columns: 40px 180px 1fr; column-gap: 24px;
-              padding: 16px 0; border-top: 1px solid var(--rule); font-size: 18px; line-height: 1.45; }
+              padding: 16px 0; border-top: 1px solid var(--rule); font-size: var(--small); line-height: 1.5; }
   .steps li::before { content: counter(step); color: var(--grey); }
   .steps b { font-weight: 800; }
   .steps span { color: #546e7a; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .88em; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: inherit; }
 
   /* Properties: four, two by two. */
   .props { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; margin: 0; }
   .props div { border-top: 3px solid var(--ink); padding-top: 18px; }
-  .props dt { font-weight: 800; font-size: 22px; margin-bottom: 8px; }
-  .props dd { margin: 0; font-size: 18px; line-height: 1.45; color: #546e7a; }
+  .props dt { font-weight: 800; font-size: var(--mid); margin-bottom: 8px; }
+  .props dd { margin: 0; font-size: var(--small); line-height: 1.5; color: #546e7a; }
 
   /* Install: numbered commands. */
   .install { display: grid; gap: 22px; }
-  .install p { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+  .install p { margin: 0 0 8px; font-size: var(--small); font-weight: 800; }
   .install p span { font-weight: 500; color: var(--grey); }
   pre { margin: 0; padding: 16px 20px; background: #f6f7f7; border-left: 3px solid var(--ink);
-        overflow-x: auto; font-size: 16px; line-height: 1.6; color: var(--ink); }
+        overflow-x: auto; font-size: var(--small); line-height: 1.6; color: var(--ink); }
   pre code { font-size: inherit; }
 
   /* Part numbers, at the right of the text block, level with the top of the
      logo: --top is the logo's distance from the top of its screen. */
   .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 1;
-          display: flex; gap: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+          display: flex; gap: 6px; font-size: var(--small); font-variant-numeric: tabular-nums; }
   /* Unselected numbers in the grey of the lines under the statement; the
      selected one in the statement's ink and weight. */
   .dots a { display: block; padding: 4px 6px; color: var(--grey); font-weight: 500; text-decoration: none;
@@ -102,15 +103,12 @@
     .hero { min-height: 100vh; min-height: 100svh; }
     .row { flex-direction: column; align-items: flex-start; gap: calc(var(--h) * 1.2); }
     .top { gap: 12px; align-self: stretch; }
-    .top a { width: auto; font-size: max(16px, var(--h) * 0.55); padding: 15px 0; border-width: 2.5px; }
-    .say { font-size: 16px; margin-bottom: 28px; }
-    .steps li { grid-template-columns: 28px 1fr; font-size: 16px; }
+    .top a { width: auto; padding: 15px 0; border-width: 2.5px; }
+    .say { margin-bottom: 28px; }
+    .steps li { grid-template-columns: 28px 1fr; }
     .steps span { grid-column: 2; }
-    .install p { font-size: 16px; }
     .props { grid-template-columns: 1fr; gap: 28px; }
-    .props dt { font-size: 19px; }
-    .props dd { font-size: 16px; }
-    pre { font-size: 13.5px; padding: 14px 16px; }
+    pre { padding: 14px 16px; }
   }
   @media (max-width: 560px) { :root { --pad: 24px; } .page { padding-top: 48px; padding-bottom: 48px; } }
 </style>
