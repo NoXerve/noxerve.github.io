@@ -64,10 +64,12 @@
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
   /* The one part a person writes, in the deep end of the logo's amber. */
   .steps em.mark { color: var(--amber-deep); }
-  /* The line between what NoXerve runs (above) and the code a person
-     writes (below). */
-  .steps .sdk { position: relative; margin-top: 32px; }
-  .steps .sdk::before { content: ""; position: absolute; left: 0; right: 0; top: -25.5px; height: 3px; background: var(--amber); }
+  /* Two lines across the rows: in ink between the system you assemble
+     (above) and its services, in amber between what NoXerve runs (above)
+     and the code a person writes (below). */
+  .steps .cut, .steps .sdk { position: relative; margin-top: 32px; }
+  .steps .cut::before, .steps .sdk::before { content: ""; position: absolute; left: 0; right: 0; top: -25.5px; height: 3px; background: var(--ink); }
+  .steps .sdk::before { background: var(--amber); }
   .steps b { display: block; box-sizing: border-box; padding: 18px 0; text-align: center; line-height: 1;
              font-weight: 800; font-size: var(--mid); border: 3px solid var(--ink); }
   .steps span { color: var(--grey); }
@@ -167,7 +169,7 @@
     <p class="say">A self-organizing chimera of services, placed peer to peer, with no control plane.</p>
     <ol class="steps">
       <li><b>Chimera</b><span><em>Your own system.</em> Assemble it from the services you choose: many side by side on the same nodes, and none of them in charge.</span></li>
-      <li><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
+      <li class="cut"><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
       <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
       <li><b>Nerves</b><span><em>The Rust runtime library.</em> It is in every cell, and cells signal each other directly, peer to peer.</span></li>
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
