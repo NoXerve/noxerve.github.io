@@ -53,13 +53,13 @@
   .steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px; }
   .steps li { display: grid; grid-template-columns: 220px 1fr; column-gap: 56px; align-items: center;
               font-size: var(--small); line-height: 1.5; }
-  /* One arrow from the top row down to the bottom, between the names and
+  /* One arrow from the bottom row up to the top, between the names and
      what they are, drawn with the boxes' stroke: the parts make the whole. */
   .steps { position: relative; }
-  .steps::before { content: ""; position: absolute; left: calc(220px + 28px - 1.5px); top: 0; bottom: 2px;
+  .steps::before { content: ""; position: absolute; left: calc(220px + 28px - 1.5px); top: 2px; bottom: 0;
                    width: 3px; background: var(--ink); }
-  .steps::after { content: ""; position: absolute; left: calc(220px + 28px - 7px); bottom: 2px; width: 11px; height: 11px;
-                  border-bottom: 3px solid var(--ink); border-right: 3px solid var(--ink); transform: rotate(45deg); }
+  .steps::after { content: ""; position: absolute; left: calc(220px + 28px - 7px); top: 2px; width: 11px; height: 11px;
+                  border-top: 3px solid var(--ink); border-left: 3px solid var(--ink); transform: rotate(45deg); }
   /* What each name stands for, in ink; the rest stays grey. */
   .steps em { font-style: normal; font-weight: 800; color: var(--ink); }
   /* The SDK: the line between what NoXerve runs (above) and the code a
