@@ -235,7 +235,7 @@
       <li class="cut"><b>Organs</b><span><em>The services.</em> Each is written once and shipped as one package.</span></li>
       <li><b>Cells</b><span><em>The workers.</em> Every cell of an organ carries the same DNA and specializes by where it is.</span></li>
       <li><b>Endocrine</b><span><em>Membership.</em> News of the group spreads to every cell, and each places itself from it. Nothing assigns the work.</span></li>
-      <li><b>Nerves</b><span><em>The WebAssembly library.</em> One serves all the cells on a node, and cells signal each other directly, peer to peer.</span></li>
+      <li><b>Nerves</b><span><em>The WebAssembly library.</em> Every cell links it, and cells signal each other directly, peer to peer.</span></li>
       <li><b>DNA</b><span><em>WebAssembly.</em> <em class="mark">By the service developers.</em> Write a service in any language that builds to it, and the same sandboxed code runs on every node.</span></li>
     </ol>
   </div>
@@ -249,10 +249,10 @@
       <figcaption>
         <div class="two">
           <p><b>A protocol</b><span>(<a href="https://github.com/NoXerve/NoXerve/blob/master/docs/protocol.md">docs/protocol.md</a>, <a href="https://github.com/NoXerve/NoXerve/tree/master/wit">WIT</a>, <a href="https://github.com/NoXerve/NoXerve/tree/master/spec/vectors">test vectors</a>) that says how the workers of a service find each other, admit and join each other, divide work by deterministic placement, call each other, lend each other callables and replicate their state, with no center.</span></p>
-          <p><b>A WebAssembly library</b><span>that each node loads once and every service on it shares. It holds the protocol's logic and what services once carried themselves: calls, retries, deadlines, encoding, state and placement. It updates through signed packages, and services reach it through the SDK.</span></p>
+          <p><b>A WebAssembly library</b><span>that every service links, like a shared library. Each node compiles it once, and every worker runs its own copy in its own sandbox. It holds the protocol's logic and what services once carried themselves: calls, retries, deadlines, encoding, state and placement.</span></p>
         </div>
       </figcaption>
-      <div class="map"><img src="nodes.svg" width="1090" height="316" alt="Three nodes run services X and Y. On each node the workers of every service are sandboxed WebAssembly components that share one NoXerve, loaded once per node. A host runs NoXerve and the services on a WebAssembly virtual machine, wasmtime, over the operating system. Nodes talk peer to peer over QUIC with mutual TLS."></div>
+      <div class="map"><img src="nodes.svg" width="1090" height="296" alt="Three nodes run services X and Y. Every worker runs in its own WebAssembly VM instance with NoXerve linked in; workers on a node share only files, NoXerve's compiled code and the node's folders. They run over the operating system. Nodes talk peer to peer over QUIC with mutual TLS."></div>
     </figure>
   </div>
 </section>
