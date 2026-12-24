@@ -103,16 +103,29 @@
   pre { margin: 0; padding: 16px 20px; background: #f6f7f7; border-left: 3px solid var(--amber);
         overflow-x: auto; font-size: var(--small); line-height: 1.6; color: var(--ink); }
   pre code { font-size: inherit; }
+  /* Code colours, as GitHub shows code: keywords red, function names
+     purple, types brown, strings dark blue, numbers, flags and keys blue,
+     comments grey. */
+  code .k { color: #cf222e; }
+  code .f { color: #8250df; }
+  code .t { color: #953800; }
+  code .s { color: #0a3069; }
+  code .n { color: #0550ae; }
+  code .c { color: #6e7781; }
 
   /* Part numbers, at the right of the text block: --top is the logo's
      distance from the top of its screen before the first part's lift. */
-  .dots { position: fixed; top: var(--top, 64px); transform: translateY(-4px); right: calc(50% - var(--w) / 2); z-index: 3;
+  /* --lift: how far the open part has scrolled, so on a part taller than
+     the screen the numbers go up with its title. */
+  .dots { position: fixed; top: var(--top, 64px); transform: translateY(calc(-4px - var(--lift, 0px))); right: calc(50% - var(--w) / 2); z-index: 3;
           display: flex; justify-content: flex-end; width: 220px; padding-right: 6px; box-sizing: border-box; gap: 6px; font-size: var(--small); font-variant-numeric: tabular-nums; }
   /* Unselected numbers in the grey of the lines under the statement; the
      selected one in the statement's ink and weight. */
   .dots a { display: block; padding: 4px 6px; color: var(--grey); font-weight: 500; text-decoration: none;
             line-height: 1; }
   .dots a:hover { color: var(--ink); }
+  /* A number never breaks from the divider before it. */
+  .dots a { flex: none; white-space: nowrap; }
   /* A click leaves no box; the keyboard still shows where it is. */
   .dots a:focus:not(:focus-visible) { outline: none; }
   .dots { transition: opacity .3s ease, visibility .3s; }
@@ -283,13 +296,13 @@
     <div class="install">
       <div><p>1. Put NoxSystem on each device <span>the default program that runs NoXerve; its installer is coming soon</span></p></div>
       <div><p>2. Join them <span>in node.toml on each device (the first leaves out join), then start it</span></p>
-<pre><code>data-dir = "noxsys"
+<pre><code data-lang="toml">data-dir = "noxsys"
 listen = ["quic://0.0.0.0:7401"]
 join = ["quic://first-device:7401"]
 credential = "admission.cred"</code></pre>
-<pre><code>noxsysd --config node.toml</code></pre></div>
+<pre><code data-lang="sh">noxsysd --config node.toml</code></pre></div>
       <div><p>3. Install services <span>from any device</span></p>
-<pre><code>noxsys --config node.toml install hello.nox
+<pre><code data-lang="sh">noxsys --config node.toml install hello.nox
 noxsys --config node.toml start org.noxerve.example.hello
 noxsys --config node.toml status</code></pre></div>
     </div>
@@ -302,13 +315,13 @@ noxsys --config node.toml status</code></pre></div>
     <p class="say">Rust 1.97 or later. NoXerve is in progress; it installs from the repository.</p>
     <div class="install">
       <div><p>1. The target and the packer</p>
-<pre><code>rustup target add wasm32-wasip2
+<pre><code data-lang="sh">rustup target add wasm32-wasip2
 cargo install --git https://github.com/NoXerve/NoXerve cargo-noxerve</code></pre></div>
       <div><p>2. The SDK <span>in your service's Cargo.toml</span></p>
-<pre><code>[dependencies]
+<pre><code data-lang="toml">[dependencies]
 noxerve-sdk = { git = "https://github.com/NoXerve/NoXerve" }</code></pre></div>
       <div><p>3. Build and pack</p>
-<pre><code>cargo build --release --target wasm32-wasip2
+<pre><code data-lang="sh">cargo build --release --target wasm32-wasip2
 cp target/wasm32-wasip2/release/my_service.wasm service.wasm
 cargo noxerve pack . -o dist</code></pre></div>
     </div>
@@ -384,6 +397,7 @@ cargo noxerve pack . -o dist</code></pre></div>
     number(i);
     history.replaceState(null, '', '#' + to.id);
     to.scrollTop = 0;
+    lift();
     if (still.matches) { from.classList.remove('on'); to.classList.add('on'); return; }
     to.classList.add(side);
     const end = e => { if (!e || e.target === to) finish(); };
@@ -394,6 +408,9 @@ cargo noxerve pack . -o dist</code></pre></div>
     };
     to.addEventListener('animationend', end);
   }
+  // The numbers move with the open part as it scrolls.
+  function lift() { nav.style.setProperty('--lift', parts[at].scrollTop + 'px'); }
+  parts.forEach((p) => p.addEventListener('scroll', () => { if (p === parts[at]) lift(); }, { passive: true }));
   function settle() {
     parts.forEach((p, j) => p.classList.toggle('on', j === at));
     number(at);
@@ -471,6 +488,54 @@ cargo noxerve pack . -o dist</code></pre></div>
   document.fonts.ready.then(place);
   place();
   settle();
+  // Colours every code block by its language, from its plain text.
+  (() => {
+    const words = {
+      rust: 'as const else enum false fn for if impl in let loop match move mut pub return self Self struct true use where while',
+      wit: 'interface func world package export import include use type record variant enum resource',
+    };
+    const types = {
+      rust: /^([A-Z]\w*|[uif](8|16|32|64|size)|bool|str)$/,
+      wit: /^(result|option|list|string|bool|char|[us](8|16|32|64)|f32|f64)$/,
+    };
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const span = (c, t) => `<span class="${c}">${esc(t)}</span>`;
+    document.querySelectorAll('code[data-lang]').forEach((code) => {
+      const lang = code.dataset.lang;
+      const text = code.textContent;
+      if (lang === 'sh') {
+        code.innerHTML = text.split('\n').map((line) => {
+          const m = line.match(/^(\S+)(.*)$/);
+          if (!m) return esc(line);
+          return span('f', m[1]) + m[2].split(/(\s+)/).map((w) => (/^--?[\w-]+$/.test(w) ? span('n', w) : esc(w))).join('');
+        }).join('\n');
+        return;
+      }
+      const keys = new Set((words[lang] || '').split(' '));
+      const comment = lang === 'toml' ? '#[^\\n]*' : '//[^\\n]*';
+      const re = new RegExp(`(${comment})|("(?:\\\\.|[^"\\\\])*")|(\\b\\d[\\d_]*(?:\\.\\d+)?(?:[uif](?:8|16|32|64|size))?\\b)|(^\\[[^\\]\\n]*\\]$)|([A-Za-z_][\\w-]*)(!?)`, 'gm');
+      let out = '', last = 0, m;
+      while ((m = re.exec(text))) {
+        out += esc(text.slice(last, m.index));
+        const after = text.slice(re.lastIndex);
+        if (m[1]) out += span('c', m[1]);
+        else if (m[2]) out += span('s', m[2]);
+        else if (m[3]) out += span('n', m[3]);
+        else if (m[4]) out += span('k', m[4]);
+        else {
+          const w = m[5];
+          if (m[6]) out += span('f', w + '!');
+          else if (keys.has(w)) out += span('k', w);
+          else if (lang === 'toml') out += /^\s*=/.test(after) ? span('n', w) : esc(w);
+          else if (types[lang] && types[lang].test(w)) out += span('t', w);
+          else if (/^\s*\(/.test(after) || (lang === 'wit' && /^:\s*func/.test(after))) out += span('f', w);
+          else out += esc(w);
+        }
+        last = re.lastIndex;
+      }
+      code.innerHTML = out + esc(text.slice(last));
+    });
+  })();
 </script>
 </body>
 </html>
